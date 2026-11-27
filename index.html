@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WIRO SPORT OUTDOOR</title>
+<meta name="description" content="Melayani kebutuhan senapan angin, telescope, dan aksesoris menembak di Indonesia. Dari pemula hingga pengguna berpengalaman, Aman dan Fast Respond">
+<meta property="og:title" content="WIRO SPORT OUTDOOR">
+<meta property="og:description" content="Melayani kebutuhan senapan angin, telescope, dan aksesoris menembak di Indonesia. Aman dan Fast Respond.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#16a34a">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>WIRO SPORT OUTDOOR</h1>
+        <p style="color: var(--text-secondary); font-size: 13px; max-width: 650px; line-height: 1.5; margin-top: 2px;">Melayani kebutuhan senapan angin, telescope, dan aksesoris menembak di Indonesia. Dari pemula hingga pengguna berpengalaman, Aman dan Fast Respond</p>
+      </div>
+      <div class="header-actions">
+        <div class="stats-pill" id="statsDisplay">Memuat produk...</div>
+        <button class="btn-cart-nav" id="btnOpenCart" title="Buka Keranjang Belanja">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span>Keranjang</span>
+          <span class="cart-count-badge" id="cartNavCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></div>
+        <div class="trust-text"><h4>Akurasi Teruji</h4><p>Uji grouping 30-50m laras presisi</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg></div>
+        <div class="trust-text"><h4>Packing Pipa / Kayu</h4><p>Aman anti-bengkok se-Indonesia</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+        <div class="trust-text"><h4>Bisa COD &amp; Rekber</h4><p>Bayar di tempat belanja nyaman</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
+        <div class="trust-text"><h4>Garansi Resmi</h4><p>Garansi part &amp; service pabrik</p></div>
+      </div>
+    </div>
+
+    <div class="promo-banner" id="promoBanner" hidden>
+      <div class="promo-content">
+        <span class="promo-badge" id="promoBadge"></span>
+        <h3 id="promoTitle"></h3>
+        <p id="promoText"></p>
+      </div>
+      <a href="#" id="promoLink" target="_blank" rel="noopener" class="btn-promo"><span id="promoButton"></span></a>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="searchInput" placeholder="Cari nama produk..." autocomplete="off" aria-label="Cari produk">
+        </div>
+        <select id="sortSelect" class="sort-select" title="Urutkan Produk" aria-label="Urutkan produk">
+          <option value="default">Urutan: Default</option>
+          <option value="price-asc">Harga: Termurah &rarr; Termahal</option>
+          <option value="price-desc">Harga: Termahal &rarr; Termurah</option>
+          <option value="name-asc">Nama: A &rarr; Z</option>
+          <option value="name-desc">Nama: Z &rarr; A</option>
+        </select>
+      </div>
+      <div class="category-scroll" id="catFilter"></div>
+    </div>
+  </header>
+
+  <div class="product-grid" id="productGrid"></div>
+  <div class="load-info" id="loadInfo"></div>
+  <div class="pagination-wrap"><div class="pagination" id="pagination"></div></div>
+
+  <div class="faq-section">
+    <h3 class="faq-title">Pertanyaan Yang Sering Diajukan (FAQ)</h3>
+    <div class="faq-item">
+      <div class="faq-question"><span>Apakah produk ini legal untuk kegiatan olahraga &amp; berburu hama?</span><span class="faq-toggle-icon">+</span></div>
+      <div class="faq-answer">Ya, seluruh unit senapan PCP, mimis kaliber 4.5mm (.177), dan perlengkapan di WIRO SPORT OUTDOOR khusus diperuntukkan bagi olahraga menembak sasaran dan pengendalian hama resmi sesuai ketentuan yang berlaku.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question"><span>Apakah aman dikirim ke luar pulau (Sumatera, Kalimantan, Sulawesi, Papua)?</span><span class="faq-toggle-icon">+</span></div>
+      <div class="faq-answer">Sangat aman. Kami menggunakan pipa PVC tebal khusus dan peti kayu berlapis bubble wrap tebal untuk memastikan unit laras tidak bengkok dan teleskop aman dari benturan selama di perjalanan ekspedisi.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question"><span>Apakah melayani sistem COD (Bayar di Tempat) atau Rekber?</span><span class="faq-toggle-icon">+</span></div>
+      <div class="faq-answer">Bisa. Kami melayani pembayaran COD via ekspedisi rekanan (J&amp;T / Pos) serta mendukung transaksi lewat rekening bersama demi kenyamanan dan keamanan transaksi Anda.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question"><span>Bagaimana jika unit ada kendala setelah sampai?</span><span class="faq-toggle-icon">+</span></div>
+      <div class="faq-answer">Semua produk bergaransi resmi toko WIRO SPORT. Jika terjadi kendala fungsi atau cacat produksi, hubungi CS kami dengan menyertakan video unboxing untuk klaim penggantian sparepart atau unit baru.</div>
+    </div>
+  </div>
+
+  <div class="logistics-card">
+    <div class="logistics-header">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+      Partner Logistik &amp; Ekspedisi Resmi
+    </div>
+    <div class="logistics-logos-grid">
+      <div class="logo-box" title="JNE Express"><div class="logo-jne"><span class="jne-blue">J</span><span class="jne-red">NE</span><span class="jne-sub">EXPRESS</span></div></div>
+      <div class="logo-box" title="J&amp;T Express"><div class="logo-jnt">J&amp;T <span>EXPRESS</span></div></div>
+      <div class="logo-box" title="Shopee Xpress / SPX"><div class="logo-spx">SPX <span>Express</span></div></div>
+      <div class="logo-box" title="J&amp;T Cargo"><div class="logo-jnt-cargo">J&amp;T <span class="cargo-badge">CARGO</span></div></div>
+      <div class="logo-box" title="Pos Indonesia"><div class="logo-pos"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>POS INDONESIA</div></div>
+      <div class="logo-box" title="Ekspedisi Cargo Lainnya"><div class="logo-dll"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>+ DLL (CARGO)</div></div>
+    </div>
+    <div class="logistics-note">Melayani pengiriman aman ke seluruh nusantara &bull; Garansi paket aman dengan packing kayu dan bubble wrap tebal</div>
+  </div>
+
+  <footer>
+    <div>&copy; 2026 WIRO SPORT OUTDOOR &bull; Kebutuhan Senapan Angin, Telescope &amp; Aksesoris Menembak</div>
+  </footer>
+</div>
+
+<!-- Notifikasi pembelian (hanya tampil bila diaktifkan admin) -->
+<div class="sales-toast" id="salesToast" aria-live="polite">
+  <img src="" id="toastImg" class="toast-thumb" alt="">
+  <div class="toast-info">
+    <div class="toast-buyer" id="toastBuyer"></div>
+    <div class="toast-product" id="toastProduct"></div>
+    <div class="toast-time" id="toastTime"></div>
+  </div>
+</div>
+
+<a href="#" id="floatingWa" target="_blank" rel="noopener" class="floating-wa" title="Konsultasi Produk via WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+  <span>Konsultasi CS</span>
+</a>
+
+<div class="toast-copy" id="copyToast" role="status"></div>
+
+<!-- Modal detail produk -->
+<div class="modal-backdrop" id="orderModal" hidden>
+  <div class="modal-card" style="max-width: 500px;" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+    <div class="modal-header">
+      <h2>Detail Produk &amp; Order</h2>
+      <button class="btn-close" id="btnCloseOrder" aria-label="Tutup">&times;</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="position: relative; width: 100%; aspect-ratio: 16/10; border-radius: 8px; overflow: hidden; background: var(--bg-subtle);">
+        <img id="orderImg" src="" alt="" style="width: 100%; height: 100%; object-fit: cover;">
+        <span class="card-badge" id="orderCat" style="top: 10px; left: 10px;"></span>
+      </div>
+      <div>
+        <h3 id="orderTitle" style="font-size: 1.15rem; font-weight: 700; line-height: 1.35;"></h3>
+        <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 4px;">
+          <div id="orderPrice" style="font-size: 1.25rem; font-weight: 800; color: var(--accent);"></div>
+          <div id="orderOriginalPrice" style="font-size: 13px; color: var(--text-secondary); text-decoration: line-through;" hidden></div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.05em;">Deskripsi Produk:</span>
+        <p id="orderDesc" style="font-size: 13px; line-height: 1.6; color: var(--text-primary); white-space: pre-wrap; background: var(--bg-subtle); padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border-color);"></p>
+      </div>
+
+      <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-weight: 600; font-size: 13px;">Jumlah Pesanan:</span>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button type="button" class="btn-action" id="btnQtyMinus" aria-label="Kurangi" style="width: 32px; height: 32px; padding: 0; justify-content: center; font-size: 16px;">-</button>
+            <input type="number" id="orderQty" value="1" min="1" max="99" aria-label="Jumlah" style="width: 50px; height: 32px; text-align: center; font-weight: 700; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-primary);">
+            <button type="button" class="btn-action" id="btnQtyPlus" aria-label="Tambah" style="width: 32px; height: 32px; padding: 0; justify-content: center; font-size: 16px;">+</button>
+          </div>
+        </div>
+        <div class="form-group" style="margin: 0;">
+          <label for="orderNote">Catatan Tambahan (Ukuran, kaliber, warna, dll):</label>
+          <input type="text" id="orderNote" placeholder="Contoh: Tolong pilihkan kaliber 4.5mm...">
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--border-color); padding-top: 10px; margin-top: 4px;">
+          <span style="font-size: 13px; color: var(--text-secondary);">Total Estimasi:</span>
+          <span id="orderTotal" style="font-size: 1.15rem; font-weight: 800; color: var(--accent);"></span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px;">
+        <button type="button" id="btnAddToCartDetail" class="btn-action" style="flex: 1; justify-content: center; padding: 12px; font-weight: 700;">+ Masukkan Keranjang</button>
+        <a id="btnSendWAOrder" href="#" target="_blank" rel="noopener" class="btn-action btn-primary" style="flex: 1; justify-content: center; padding: 12px; font-size: 13px; text-decoration: none;"><span>Pesan Satuan via WA</span></a>
+      </div>
+
+      <div class="share-row">
+        <button type="button" class="btn-ghost" id="btnShareProduct" style="flex: 1;">Bagikan Produk</button>
+        <button type="button" class="btn-ghost" id="btnCopyLink" style="flex: 1;">Salin Link</button>
+      </div>
+
+      <div class="related-section" id="relatedSection" hidden>
+        <div class="related-title">Produk Terkait</div>
+        <div class="related-grid" id="relatedGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal keranjang -->
+<div class="modal-backdrop" id="cartModal" hidden>
+  <div class="modal-card cart-modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal-header">
+      <h2 id="cartTitle">Keranjang Belanja</h2>
+      <button class="btn-close" id="btnCloseCart" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="cart-items-list" id="cartItemsList"></div>
+    <div class="cart-summary-box" id="cartSummaryBox">
+      <div class="cart-total-row"><span>Total Belanja:</span><span class="cart-total-val" id="cartTotalVal">Rp 0</span></div>
+      <div class="form-group" style="margin: 0;">
+        <label for="cartBuyerName">Nama Pemesan *</label>
+        <input type="text" id="cartBuyerName" placeholder="Contoh: Budi Santoso">
+      </div>
+      <div class="form-group" style="margin: 0;">
+        <label for="cartBuyerAddress">Alamat Pengiriman (Kota/Kecamatan) *</label>
+        <input type="text" id="cartBuyerAddress" placeholder="Contoh: Jl. Ahmad Yani No. 12, Surabaya, Jawa Timur">
+      </div>
+      <div class="form-group" style="margin: 0;">
+        <label for="cartOrderNotes">Catatan Tambahan (Opsional):</label>
+        <input type="text" id="cartOrderNotes" placeholder="Contoh: Tolong packing kayu ekstra aman">
+      </div>
+      <div id="cartError" style="color: var(--danger); font-size: 12px; font-weight: 600;" hidden></div>
+      <a id="btnCheckoutWA" href="#" target="_blank" rel="noopener" class="btn-action btn-primary" style="justify-content: center; padding: 12px; font-size: 14px; text-decoration: none; margin-top: 4px;">
+        <span>Checkout via WhatsApp</span>
+      </a>
+      <button type="button" class="btn-ghost" id="btnCopyOrder">Salin Teks Pesanan</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="store.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

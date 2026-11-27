@@ -1,0 +1,2301 @@
+<title>WIRO SPORT OUTDOOR</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<style>
+  :root {
+    --bg-page: #f8fafc;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f1f5f9;
+    --border-color: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --accent: #16a34a;
+    --accent-hover: #15803d;
+    --accent-light: #dcfce7;
+    --badge-bg: #e2e8f0;
+    --badge-text: #334155;
+    --danger: #ef4444;
+    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg-page: #090d16;
+      --bg-surface: #111827;
+      --bg-subtle: #1f2937;
+      --border-color: #374151;
+      --text-primary: #f9fafb;
+      --text-secondary: #9ca3af;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --accent-light: #14532d;
+      --badge-bg: #1f2937;
+      --badge-text: #cbd5e1;
+      --danger: #f87171;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg-page: #090d16;
+    --bg-surface: #111827;
+    --bg-subtle: #1f2937;
+    --border-color: #374151;
+    --text-primary: #f9fafb;
+    --text-secondary: #9ca3af;
+    --accent: #22c55e;
+    --accent-hover: #16a34a;
+    --accent-light: #14532d;
+    --badge-bg: #1f2937;
+    --badge-text: #cbd5e1;
+    --danger: #f87171;
+    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  body {
+    background: var(--bg-page);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-bottom: 80px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-block: 20px;
+  }
+
+  header {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stats-pill {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .admin-badge {
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .btn-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    transition: all 0.15s;
+  }
+
+  .btn-action:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    color: #ffffff;
+  }
+
+  .btn-danger {
+    color: var(--danger);
+    border-color: var(--border-color);
+  }
+
+  .btn-danger:hover {
+    background: var(--danger);
+    color: #ffffff;
+    border-color: var(--danger);
+  }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .toolbar-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .search-box {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .sort-select {
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    min-width: 170px;
+    transition: border-color 0.15s;
+  }
+
+  .sort-select:focus {
+    border-color: var(--accent);
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 10px 14px 10px 38px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .search-box input:focus {
+    border-color: var(--accent);
+  }
+
+  .search-box svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--text-secondary);
+    stroke-width: 2;
+  }
+
+  .category-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  .cat-btn {
+    white-space: nowrap;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+
+  .cat-btn:hover {
+    color: var(--text-primary);
+    border-color: var(--text-secondary);
+  }
+
+  .cat-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  /* Product Grid */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 480px) {
+    .product-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+  }
+
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s, border-color 0.15s;
+    position: relative;
+  }
+
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+
+  .card-img-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--bg-subtle);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.2s;
+  }
+
+  .card:hover .card-img {
+    transform: scale(1.04);
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(15, 23, 42, 0.75);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    z-index: 1;
+  }
+
+  .btn-delete-item {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(239, 68, 68, 0.85);
+    color: #ffffff;
+    border: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    z-index: 2;
+    transition: background 0.15s;
+  }
+
+  body.is-admin .btn-delete-item {
+    display: flex;
+  }
+
+  .btn-delete-item:hover {
+    background: var(--danger);
+  }
+
+  .card-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 6px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 35px;
+  }
+
+  .card-price-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .card-price {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-price-original {
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-decoration: line-through;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-discount-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    z-index: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .card-desc {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.4;
+    min-height: 32px;
+  }
+
+  .card-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    gap: 6px;
+  }
+
+  .btn-wa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-wa:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-cart-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+
+  .btn-cart-add:hover {
+    background: var(--accent-hover);
+  }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 48px 16px;
+    color: var(--text-secondary);
+  }
+
+  .load-info {
+    text-align: center;
+    margin-top: 24px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pagination-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .page-btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 38px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    user-select: none;
+  }
+
+  .page-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .page-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  .page-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .page-dots {
+    color: var(--text-secondary);
+    padding: 0 4px;
+    font-size: 14px;
+  }
+
+  .per-page-select {
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    font-size: 12px;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+
+  .modal-backdrop[hidden] {
+    display: none !important;
+  }
+
+  .modal-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    max-width: 540px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.3);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .modal-header h2 {
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .btn-close {
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: 4px;
+    border-radius: 4px;
+  }
+
+  .btn-close:hover {
+    color: var(--text-primary);
+  }
+
+  .tabs-nav {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    gap: 16px;
+  }
+
+  .tab-item {
+    padding: 8px 0;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 2px solid transparent;
+  }
+
+  .tab-item.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-subtle);
+    color: var(--text-primary);
+    font-size: 13px;
+    outline: none;
+  }
+
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .dropzone {
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    padding: 24px;
+    text-align: center;
+    background: var(--bg-subtle);
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .dropzone:hover {
+    border-color: var(--accent);
+  }
+
+  .dropzone p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: 6px;
+  }
+
+  .code-sample {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 11px;
+    color: var(--text-secondary);
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  .alert-box {
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+  }
+
+  /* Partner Logistik Logos */
+  .logistics-card {
+    margin-top: 40px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .logistics-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .logistics-logos-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .logo-box {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 6px 14px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+  }
+
+  .logo-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  /* JNE Brand Style */
+  .logo-jne {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 17px;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .logo-jne .jne-blue { color: #003399; }
+  .logo-jne .jne-red { color: #cc0000; }
+  .logo-jne .jne-sub {
+    font-size: 8px;
+    font-weight: 800;
+    color: #cc0000;
+    letter-spacing: 0.08em;
+    font-style: normal;
+    margin-left: 2px;
+  }
+
+  /* J&T Express Brand Style */
+  .logo-jnt {
+    background: #e60012;
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 15px;
+    letter-spacing: -0.03em;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    line-height: 1;
+  }
+  .logo-jnt span {
+    font-size: 8.5px;
+    font-style: normal;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  /* SPX Shopee Xpress Brand Style */
+  .logo-spx {
+    background: #ee4d2d;
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 15px;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    line-height: 1;
+  }
+  .logo-spx span {
+    font-size: 8.5px;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  /* J&T Cargo Brand Style */
+  .logo-jnt-cargo {
+    background: #c4121a;
+    color: #ffffff;
+    padding: 3px 8px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1;
+  }
+  .logo-jnt-cargo .cargo-badge {
+    background: #111827;
+    color: #ffffff;
+    font-size: 8px;
+    font-style: normal;
+    font-weight: 800;
+    padding: 2px 5px;
+    border-radius: 3px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Pos Indonesia Brand Style */
+  .logo-pos {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #ea580c;
+    font-weight: 900;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .logo-pos svg {
+    width: 20px;
+    height: 20px;
+    fill: #ea580c;
+  }
+
+  /* DLL / Ekspedisi Lain */
+  .logo-dll {
+    color: #475569;
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .logistics-note {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Live Sales Toast Popup (Slide In & Slide Out) */
+  .sales-toast {
+    position: fixed;
+    bottom: max(20px, env(safe-area-inset-bottom, 0px));
+    left: max(16px, env(safe-area-inset-left, 0px));
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 340px;
+    z-index: 99;
+    transform: translateY(140%);
+    opacity: 0;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+    pointer-events: none;
+  }
+
+  .sales-toast.show {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .toast-thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: var(--bg-subtle);
+    flex-shrink: 0;
+  }
+
+  .toast-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .toast-buyer {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .toast-product {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .toast-time {
+    font-size: 10.5px;
+    color: var(--text-secondary);
+  }
+
+  /* Trust Badges */
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+    margin-bottom: 8px;
+  }
+  @media (max-width: 768px) {
+    .trust-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .trust-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .trust-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--accent-light);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .trust-text h4 {
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .trust-text p {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.3;
+  }
+
+  /* Promo Banner Hero */
+  .promo-banner {
+    background: linear-gradient(135deg, rgba(22, 163, 74, 0.12), rgba(15, 23, 42, 0.45));
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-top: 16px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .promo-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .promo-content h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text-primary);
+  }
+  .promo-content p {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+  .btn-promo {
+    background: var(--accent);
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .btn-promo:hover {
+    background: var(--accent-hover);
+  }
+
+  /* Floating CS WhatsApp */
+  .floating-wa {
+    position: fixed;
+    bottom: max(20px, env(safe-area-inset-bottom, 0px));
+    right: max(16px, env(safe-area-inset-right, 0px));
+    background: #25d366;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    box-shadow: 0 4px 18px rgba(37, 211, 102, 0.45);
+    z-index: 98;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .floating-wa:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 22px rgba(37, 211, 102, 0.65);
+  }
+  .floating-wa svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+  }
+
+  /* Header Cart Button */
+  .btn-cart-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    position: relative;
+    box-shadow: var(--shadow);
+    transition: all 0.15s;
+  }
+  .btn-cart-nav:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .cart-count-badge {
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+    min-width: 18px;
+    text-align: center;
+  }
+
+  /* Cart Drawer Modal */
+  .cart-modal {
+    max-width: 460px;
+    padding: 20px;
+  }
+  .cart-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .cart-item-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px;
+  }
+  .cart-item-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: var(--bg-surface);
+    flex-shrink: 0;
+  }
+  .cart-item-details {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .cart-item-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cart-item-price {
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .cart-qty-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cart-qty-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cart-qty-val {
+    font-size: 13px;
+    font-weight: 700;
+    min-width: 20px;
+    text-align: center;
+  }
+  .btn-remove-item {
+    background: none;
+    border: none;
+    color: var(--danger);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+  }
+
+  .cart-empty-text {
+    text-align: center;
+    padding: 30px 10px;
+    color: var(--text-secondary);
+    font-size: 13px;
+  }
+
+  .cart-summary-box {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .cart-total-val {
+    font-size: 1.2rem;
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  /* FAQ Accordion */
+  .faq-section {
+    margin-top: 30px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: var(--shadow);
+  }
+  .faq-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+  }
+  .faq-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .faq-question {
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-primary);
+    user-select: none;
+    padding-block: 4px;
+  }
+  .faq-question:hover {
+    color: var(--accent);
+  }
+  .faq-answer {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-top: 8px;
+    display: none;
+  }
+  .faq-item.active .faq-answer {
+    display: block;
+  }
+  .faq-toggle-icon {
+    font-size: 18px;
+    font-weight: 700;
+    transition: transform 0.2s;
+  }
+  .faq-item.active .faq-toggle-icon {
+    transform: rotate(45deg);
+    color: var(--accent);
+  }
+
+  footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-secondary);
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+
+<div class="container">
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>WIRO SPORT OUTDOOR</h1>
+        <p style="color: var(--text-secondary); font-size: 13px; max-width: 650px; line-height: 1.5; margin-top: 2px;">Melayani kebutuhan senapan angin, telescope, dan aksesoris menembak di Indonesia. Dari pemula hingga pengguna berpengalaman, Aman dan Fast Respond</p>
+      </div>
+
+      <div class="header-actions">
+        <div class="stats-pill" id="statsDisplay">300 Produk</div>
+        <button class="btn-cart-nav" id="btnOpenCart" title="Buka Keranjang Belanja">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span>Keranjang</span>
+          <span class="cart-count-badge" id="cartNavCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 1. Trust Badges (Kepercayaan Toko) -->
+    <div class="trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+        </div>
+        <div class="trust-text">
+          <h4>Akurasi Teruji</h4>
+          <p>Uji grouping 30-50m laras presisi</p>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+        </div>
+        <div class="trust-text">
+          <h4>Packing Pipa / Kayu</h4>
+          <p>Aman anti-bengkok se-Indonesia</p>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <div class="trust-text">
+          <h4>Bisa COD &amp; Rekber</h4>
+          <p>Bayar di tempat belanja nyaman</p>
+        </div>
+      </div>
+
+      <div class="trust-item">
+        <div class="trust-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        </div>
+        <div class="trust-text">
+          <h4>Garansi Resmi</h4>
+          <p>Garansi part &amp; service pabrik</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Promo Banner Hero -->
+    <div class="promo-banner">
+      <div class="promo-content">
+        <span class="promo-badge">PROMO SPESIAL BULAN INI</span>
+        <h3>Paket Hunting Komplit Siap Pakai</h3>
+        <p>Paket lengkap Senapan PCP + Teleskop Mildot + Peredam Senyap + 1 Kotak Mimis Presisi.</p>
+      </div>
+      <a href="https://wa.me/6281234567890?text=Halo%20WIRO%20SPORT%20OUTDOOR,%20saya%20tertarik%20tanya%20Paket%20Hunting%20Komplit%20Siap%20Pakai.%20Bisa%20info%20harga%20dan%20speknya?" target="_blank" rel="noopener" class="btn-promo">
+        <span>Tanya Paket Promo via WA &#8599;</span>
+      </a>
+    </div>
+
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="searchInput" placeholder="Cari nama produk..." autocomplete="off">
+        </div>
+
+        <select id="sortSelect" class="sort-select" title="Urutkan Produk">
+          <option value="default">Urutan: Default</option>
+          <option value="price-asc">Harga: Termurah &rarr; Termahal</option>
+          <option value="price-desc">Harga: Termahal &rarr; Termurah</option>
+          <option value="name-asc">Nama: A &rarr; Z</option>
+          <option value="name-desc">Nama: Z &rarr; A</option>
+        </select>
+      </div>
+
+      <div class="category-scroll" id="catFilter"></div>
+    </div>
+  </header>
+
+  <div class="product-grid" id="productGrid"></div>
+  <div class="load-info" id="loadInfo"></div>
+  <div class="pagination-wrap" id="paginationWrap">
+    <div class="pagination" id="pagination"></div>
+  </div>
+
+  <!-- FAQ Ringkas Akordion -->
+  <div class="faq-section">
+    <h3 class="faq-title">Pertanyaan Yang Sering Diajukan (FAQ)</h3>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Apakah produk ini legal untuk kegiatan olahraga &amp; berburu hama?</span>
+        <span class="faq-toggle-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        Ya, seluruh unit senapan PCP, mimis kaliber 4.5mm (.177), dan perlengkapan di WIRO SPORT OUTDOOR khusus diperuntukkan bagi olahraga menembak sasaran dan pengendalian hama resmi sesuai ketentuan yang berlaku.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Apakah aman dikirim ke luar pulau (Sumatera, Kalimantan, Sulawesi, Papua)?</span>
+        <span class="faq-toggle-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        Sangat aman. Kami menggunakan pipa PVC tebal khusus dan peti kayu berlapis bubble wrap tebal untuk memastikan unit laras tidak bengkok dan teleskop aman dari benturan selama di perjalanan ekspedisi.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Apakah melayani sistem COD (Bayar di Tempat) atau Rekber?</span>
+        <span class="faq-toggle-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        Bisa. Kami melayani pembayaran COD via ekspedisi rekanan (J&amp;T / Pos) serta mendukung transaksi lewat rekening bersama demi kenyamanan dan keamanan transaksi Anda.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Bagaimana jika unit ada kendala setelah sampai?</span>
+        <span class="faq-toggle-icon">+</span>
+      </div>
+      <div class="faq-answer">
+        Semua produk bergaransi resmi toko WIRO SPORT. Jika terjadi kendala fungsi atau cacat produksi, hubungi CS kami dengan menyertakan video unboxing untuk klaim penggantian sparepart atau unit baru.
+      </div>
+    </div>
+  </div>
+
+  <!-- Partner Logistik & Ekspedisi -->
+  <div class="logistics-card">
+    <div class="logistics-header">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+      Partner Logistik &amp; Ekspedisi Resmi
+    </div>
+
+    <div class="logistics-logos-grid">
+      <!-- JNE -->
+      <div class="logo-box" title="JNE Express">
+        <div class="logo-jne">
+          <span class="jne-blue">J</span><span class="jne-red">NE</span>
+          <span class="jne-sub">EXPRESS</span>
+        </div>
+      </div>
+
+      <!-- J&T Express -->
+      <div class="logo-box" title="J&T Express">
+        <div class="logo-jnt">
+          J&amp;T <span>EXPRESS</span>
+        </div>
+      </div>
+
+      <!-- SPX Express -->
+      <div class="logo-box" title="Shopee Xpress / SPX">
+        <div class="logo-spx">
+          SPX <span>Express</span>
+        </div>
+      </div>
+
+      <!-- J&T Cargo -->
+      <div class="logo-box" title="J&T Cargo">
+        <div class="logo-jnt-cargo">
+          J&amp;T <span class="cargo-badge">CARGO</span>
+        </div>
+      </div>
+
+      <!-- Pos Indonesia -->
+      <div class="logo-box" title="Pos Indonesia">
+        <div class="logo-pos">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+          POS INDONESIA
+        </div>
+      </div>
+
+      <!-- DLL / Lainnya -->
+      <div class="logo-box" title="Ekspedisi Cargo Lainnya">
+        <div class="logo-dll">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          + DLL (CARGO)
+        </div>
+      </div>
+    </div>
+
+    <div class="logistics-note">
+      Melayani pengiriman aman ke seluruh nusantara &bull; Garansi paket aman dengan packing kayu dan bubble wrap tebal
+    </div>
+  </div>
+
+  <footer>
+    <div>&copy; 2026 WIRO SPORT OUTDOOR &bull; Kebutuhan Senapan Angin, Telescope &amp; Aksesoris Menembak</div>
+    <div>Kecepatan Muat: &lt; 0.05s &bull; Format JSON Ringan</div>
+  </footer>
+</div>
+
+<!-- Live Sales Toast Notification (Slide In / Slide Out) -->
+<div class="sales-toast" id="salesToast">
+  <img src="" id="toastImg" class="toast-thumb" alt="Produk">
+  <div class="toast-info">
+    <div class="toast-buyer" id="toastBuyer">Rizal (Surabaya)</div>
+    <div class="toast-product" id="toastProduct">Baru saja membeli produk</div>
+    <div class="toast-time" id="toastTime">2 menit yang lalu</div>
+  </div>
+</div>
+
+<!-- 3. Floating CS WhatsApp Button -->
+<a href="https://wa.me/6281234567890?text=Halo%20Admin%20WIRO%20SPORT%20OUTDOOR,%20saya%20mau%20konsultasi%20spek%20produk%20hunting..." target="_blank" rel="noopener" class="floating-wa" title="Konsultasi Produk via WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+  <span>Konsultasi CS</span>
+</a>
+
+<!-- Modal: Detail Produk & Order WA -->
+<div class="modal-backdrop" id="orderModal" hidden>
+  <div class="modal-card" style="max-width: 500px;">
+    <div class="modal-header">
+      <h2>Detail Produk & Order</h2>
+      <button class="btn-close" id="btnCloseOrder">&times;</button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px;">
+      <div style="position: relative; width: 100%; aspect-ratio: 16/10; border-radius: 8px; overflow: hidden; background: var(--bg-subtle);">
+        <img id="orderImg" src="" alt="" style="width: 100%; height: 100%; object-fit: cover;">
+        <span class="card-badge" id="orderCat" style="top: 10px; left: 10px;"></span>
+      </div>
+
+      <div>
+        <h3 id="orderTitle" style="font-size: 1.15rem; font-weight: 700; line-height: 1.35;"></h3>
+        <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 4px;">
+          <div id="orderPrice" style="font-size: 1.25rem; font-weight: 800; color: var(--accent);"></div>
+          <div id="orderOriginalPrice" style="font-size: 13px; color: var(--text-secondary); text-decoration: line-through; display: none;"></div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <span style="font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.05em;">Deskripsi Produk:</span>
+        <p id="orderDesc" style="font-size: 13px; line-height: 1.6; color: var(--text-primary); white-space: pre-wrap; background: var(--bg-subtle); padding: 10px 12px; border-radius: 6px; border: 1px solid var(--border-color);"></p>
+      </div>
+
+      <!-- Order Controls -->
+      <div style="background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-weight: 600; font-size: 13px;">Jumlah Pesanan:</span>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button type="button" class="btn-action" id="btnQtyMinus" style="width: 32px; height: 32px; padding: 0; justify-content: center; font-size: 16px;">-</button>
+            <input type="number" id="orderQty" value="1" min="1" max="99" style="width: 50px; height: 32px; text-align: center; font-weight: 700; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-primary);">
+            <button type="button" class="btn-action" id="btnQtyPlus" style="width: 32px; height: 32px; padding: 0; justify-content: center; font-size: 16px;">+</button>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin: 0;">
+          <label>Catatan Tambahan (Ukuran, kaliber, warna, dll):</label>
+          <input type="text" id="orderNote" placeholder="Contoh: Tolong pilihkan kaliber 4.5mm...">
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--border-color); padding-top: 10px; margin-top: 4px;">
+          <span style="font-size: 13px; color: var(--text-secondary);">Total Estimasi:</span>
+          <span id="orderTotal" style="font-size: 1.15rem; font-weight: 800; color: var(--accent);"></span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px;">
+        <button type="button" id="btnAddToCartDetail" class="btn-action" style="flex: 1; justify-content: center; padding: 12px; font-weight: 700;">
+          + Masukkan Keranjang
+        </button>
+        <a id="btnSendWAOrder" href="#" target="_blank" rel="noopener" class="btn-action btn-primary" style="flex: 1; justify-content: center; padding: 12px; font-size: 13px; text-decoration: none;">
+          <span>Pesan Satuan via WA</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Keranjang Belanja & Checkout Multi-Item -->
+<div class="modal-backdrop" id="cartModal" hidden>
+  <div class="modal-card cart-modal">
+    <div class="modal-header">
+      <h2>Keranjang Belanja</h2>
+      <button class="btn-close" id="btnCloseCart">&times;</button>
+    </div>
+
+    <div class="cart-items-list" id="cartItemsList"></div>
+
+    <div class="cart-summary-box" id="cartSummaryBox">
+      <div class="cart-total-row">
+        <span>Total Belanja:</span>
+        <span class="cart-total-val" id="cartTotalVal">Rp 0</span>
+      </div>
+
+      <div class="form-group" style="margin: 0;">
+        <label>Nama Pemesan *</label>
+        <input type="text" id="cartBuyerName" placeholder="Contoh: Budi Santoso">
+      </div>
+
+      <div class="form-group" style="margin: 0;">
+        <label>Alamat Pengiriman (Kota/Kecamatan) *</label>
+        <input type="text" id="cartBuyerAddress" placeholder="Contoh: Jl. Ahmad Yani No. 12, Surabaya, Jawa Timur">
+      </div>
+
+      <div class="form-group" style="margin: 0;">
+        <label>Catatan Tambahan (Opsional):</label>
+        <input type="text" id="cartOrderNotes" placeholder="Contoh: Tolong packing kayu ekstra aman">
+      </div>
+
+      <a id="btnCheckoutWA" href="#" target="_blank" rel="noopener" class="btn-action btn-primary" style="justify-content: center; padding: 12px; font-size: 14px; text-decoration: none; margin-top: 4px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        <span>Checkout via WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Sample Photos Produk Hunting & Outdoor (Unsplash WebP)
+  const sampleImages = {
+    'Mimis': [
+      'https://images.unsplash.com/photo-1584281722573-e3805e554d3c?w=350&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1563245372-f21724e3856d?w=350&auto=format&fit=crop&q=80'
+    ],
+    'Teleskop': [
+      'https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=350&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1590856029826-c7a73142bbf1?w=350&auto=format&fit=crop&q=80'
+    ],
+    'Peredam': [
+      'https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=350&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=350&auto=format&fit=crop&q=80'
+    ],
+    'Tabung': [
+      'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=350&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=350&auto=format&fit=crop&q=80'
+    ],
+    'Pompa': [
+      'https://images.unsplash.com/photo-1508873696983-2df5293cb32f?w=350&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=350&auto=format&fit=crop&q=80'
+    ],
+    'Aksesoris': [
+      'https://images.unsplash.com/photo-1508873696983-2df5293cb32f?w=350&auto=format&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=350&auto=format&fit=crop&q=80'
+    ]
+  };
+
+  const defaultPhoto = 'https://images.unsplash.com/photo-1595590424283-b8f17842773f?w=350&auto=format&fit=crop&q=80';
+
+  function getRandomImage(category, index) {
+    const list = sampleImages[category] || [defaultPhoto];
+    return list[index % list.length];
+  }
+
+  const categoryDescriptions = {
+    'Mimis': 'Mimis presisi tinggi kaliber 4.5mm / .177. Bobot seragam untuk lintasan tembak lurus dan akurasi tinggi.',
+    'Teleskop': 'Lensa fully multi-coated jernih dengan gas nitrogen anti-embun. Reticle mildot tajam tahan recoil tinggi.',
+    'Peredam': 'Peredam senapan suara senyap optimal, akurasi tetap rapat dan presisi, material duralium CNC.',
+    'Tabung': 'Tabung PCP titanium / duralium ringan aman tekanan kerja 3000 PSI tersertifikasi uji tes.',
+    'Pompa': 'Pompa PCP manual 3/4 stage tekanan tinggi 4500 PSI, struktur stainless steel dengan filter udara kering.',
+    'Aksesoris': 'Aksesoris hunting (bipod lipat, mounting teleskop, tali sandang camo, pelindung laras).'
+  };
+
+  function generateInitialProducts() {
+    const categoriesMeta = [
+      { name: 'Mimis', count: 60, basePrice: 85000 },
+      { name: 'Teleskop', count: 50, basePrice: 550000 },
+      { name: 'Peredam', count: 50, basePrice: 175000 },
+      { name: 'Tabung', count: 40, basePrice: 1250000 },
+      { name: 'Pompa', count: 50, basePrice: 650000 },
+      { name: 'Aksesoris', count: 50, basePrice: 125000 }
+    ];
+
+    const adjs = ['Predator', 'Titanium', 'Tactical', 'Sniper Pro', 'Camouflage', 'Hunting Gear', 'Military Grade', 'Extreme'];
+    const list = [];
+    let id = 1;
+
+    categoriesMeta.forEach(cat => {
+      for (let i = 1; i <= cat.count; i++) {
+        const adj = adjs[i % adjs.length];
+        const price = cat.basePrice + ((i * 17000) % 750000);
+        // Berikan harga coret diskon promo untuk variasi item
+        const hasPromo = (i % 2 === 0);
+        const originalPrice = hasPromo ? Math.round(price * 1.15) : null;
+
+        list.push({
+          id: id++,
+          name: `${cat.name} ${adj} V-${i}`,
+          category: cat.name,
+          price: price,
+          originalPrice: originalPrice,
+          image: getRandomImage(cat.name, i),
+          description: categoryDescriptions[cat.name] || 'Produk perlengkapan berburu outdoor berkualitas dari WIRO SPORT.',
+          stock: 'Ready'
+        });
+      }
+    });
+    return list;
+  }
+
+  // State & Sync Management
+  const STORAGE_KEY = 'catalog_wiro_sport_v3';
+  const INIT_FLAG_KEY = 'catalog_wiro_initialized_v3';
+  let products = [];
+
+  function loadProductsFromStorage() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved !== null) {
+        products = JSON.parse(saved);
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function saveToStorage() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      localStorage.setItem(INIT_FLAG_KEY, 'true');
+    } catch (e) {}
+    try {
+      if (syncChannel) syncChannel.postMessage('sync_update');
+    } catch (e) {}
+  }
+
+  // Only seed initial products if database has NEVER been initialized
+  if (localStorage.getItem(INIT_FLAG_KEY) === null) {
+    products = generateInitialProducts();
+    saveToStorage();
+  } else {
+    loadProductsFromStorage();
+  }
+
+  // Real-time synchronization across tabs / pages
+  let syncChannel = null;
+  try {
+    syncChannel = new BroadcastChannel('wiro_sport_sync_channel');
+    syncChannel.onmessage = (event) => {
+      if (event.data === 'sync_update') {
+        loadProductsFromStorage();
+        updateCategoryTabs();
+        render();
+      }
+    };
+  } catch (e) {}
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === STORAGE_KEY) {
+      loadProductsFromStorage();
+      updateCategoryTabs();
+      render();
+    }
+  });
+
+  window.addEventListener('focus', () => {
+    loadProductsFromStorage();
+    updateCategoryTabs();
+    render();
+  });
+
+  // DOM Elements
+  const grid = document.getElementById('productGrid');
+  const searchInput = document.getElementById('searchInput');
+  const sortSelect = document.getElementById('sortSelect');
+  const catFilter = document.getElementById('catFilter');
+  const statsDisplay = document.getElementById('statsDisplay');
+  const loadInfo = document.getElementById('loadInfo');
+
+  let activeCategory = 'all';
+  let searchTerm = '';
+  let activeSort = 'default';
+  let currentPage = 1;
+  const ITEMS_PER_PAGE = 24;
+  const PHONE_WA = '6281234567890';
+
+  const pagination = document.getElementById('pagination');
+  const paginationWrap = document.getElementById('paginationWrap');
+
+  function formatRupiah(num) {
+    return 'Rp ' + Number(num).toLocaleString('id-ID');
+  }
+
+  function getCategoryCounts() {
+    const counts = {};
+    products.forEach(p => {
+      counts[p.category] = (counts[p.category] || 0) + 1;
+    });
+    return counts;
+  }
+
+  function updateCategoryTabs() {
+    const counts = getCategoryCounts();
+    const categories = Object.keys(counts);
+
+    let html = `<button class="cat-btn ${activeCategory === 'all' ? 'active' : ''}" data-cat="all">Semua (${products.length})</button>`;
+    categories.forEach(cat => {
+      html += `<button class="cat-btn ${activeCategory === cat ? 'active' : ''}" data-cat="${cat}">${cat} (${counts[cat]})</button>`;
+    });
+
+    catFilter.innerHTML = html;
+
+    catFilter.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        catFilter.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.getAttribute('data-cat');
+        currentPage = 1;
+        render();
+      });
+    });
+  }
+
+  function renderPagination(totalPages) {
+    if (totalPages <= 1) {
+      pagination.innerHTML = '';
+      return;
+    }
+
+    let buttons = [];
+
+    // Prev Button
+    buttons.push(`
+      <button class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="goToPage(${currentPage - 1})">
+        &laquo; Prev
+      </button>
+    `);
+
+    // Smart pagination range
+    const maxVisible = 5;
+    let startPage = Math.max(1, currentPage - 2);
+    let endPage = Math.min(totalPages, startPage + maxVisible - 1);
+
+    if (endPage - startPage < maxVisible - 1) {
+      startPage = Math.max(1, endPage - maxVisible + 1);
+    }
+
+    if (startPage > 1) {
+      buttons.push(`<button class="page-btn ${currentPage === 1 ? 'active' : ''}" onclick="goToPage(1)">1</button>`);
+      if (startPage > 2) {
+        buttons.push(`<span class="page-dots">&hellip;</span>`);
+      }
+    }
+
+    for (let p = startPage; p <= endPage; p++) {
+      buttons.push(`
+        <button class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goToPage(${p})">
+          ${p}
+        </button>
+      `);
+    }
+
+    if (endPage < totalPages) {
+      if (endPage < totalPages - 1) {
+        buttons.push(`<span class="page-dots">&hellip;</span>`);
+      }
+      buttons.push(`
+        <button class="page-btn ${currentPage === totalPages ? 'active' : ''}" onclick="goToPage(${totalPages})">
+          ${totalPages}
+        </button>
+      `);
+    }
+
+    // Next Button
+    buttons.push(`
+      <button class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="goToPage(${currentPage + 1})">
+        Next &raquo;
+      </button>
+    `);
+
+    pagination.innerHTML = buttons.join('');
+  }
+
+  window.goToPage = function(page) {
+    currentPage = page;
+    render();
+    window.scrollTo({ top: grid.offsetTop - 80, behavior: 'smooth' });
+  };
+
+  function render() {
+    let filtered = products.filter(item => {
+      const matchCat = (activeCategory === 'all' || item.category === activeCategory);
+      const matchSearch = item.name.toLowerCase().includes(searchTerm.toLowerCase());
+      return matchCat && matchSearch;
+    });
+
+    // Sorting logic
+    if (activeSort === 'price-asc') {
+      filtered.sort((a, b) => a.price - b.price);
+    } else if (activeSort === 'price-desc') {
+      filtered.sort((a, b) => b.price - a.price);
+    } else if (activeSort === 'name-asc') {
+      filtered.sort((a, b) => a.name.localeCompare(b.name, 'id'));
+    } else if (activeSort === 'name-desc') {
+      filtered.sort((a, b) => b.name.localeCompare(a.name, 'id'));
+    }
+
+    statsDisplay.textContent = `${filtered.length} dari ${products.length} Produk`;
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '<div class="empty-state">Tidak ada produk ditemukan.</div>';
+      loadInfo.textContent = '';
+      pagination.innerHTML = '';
+      return;
+    }
+
+    const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE);
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIdx = Math.min(startIdx + ITEMS_PER_PAGE, filtered.length);
+    const displayList = filtered.slice(startIdx, endIdx);
+
+    grid.innerHTML = displayList.map(item => {
+      const imgSrc = item.image || defaultPhoto;
+      const descText = item.description || 'Produk hunting & outdoor resmi WIRO SPORT. Stok terjamin dan bergaransi.';
+      const hasDiscount = item.originalPrice && item.originalPrice > item.price;
+      const discountPercent = hasDiscount ? Math.round(((item.originalPrice - item.price) / item.originalPrice) * 100) : 0;
+
+      return `
+        <div class="card" data-id="${item.id}">
+          <div class="card-img-wrap" onclick="openOrderModal(${item.id})" style="cursor: pointer;">
+            <span class="card-badge">${item.category.split(' ')[0]}</span>
+            ${hasDiscount ? `<span class="card-discount-badge">-${discountPercent}%</span>` : ''}
+            <img class="card-img" src="${imgSrc}" alt="${item.name}" loading="lazy" onerror="this.src='${defaultPhoto}'">
+          </div>
+          <div class="card-body">
+            <div class="card-title" onclick="openOrderModal(${item.id})" style="cursor: pointer;">${item.name}</div>
+            <div class="card-price-wrap">
+              <span class="card-price">${formatRupiah(item.price)}</span>
+              ${hasDiscount ? `<span class="card-price-original">${formatRupiah(item.originalPrice)}</span>` : ''}
+            </div>
+            <div class="card-desc">${descText}</div>
+            <div class="card-footer">
+              <button class="btn-wa" onclick="openOrderModal(${item.id})">
+                <span>Detail</span>
+              </button>
+              <button class="btn-cart-add" onclick="addToCart(${item.id})">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                <span>+ Keranjang</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    loadInfo.textContent = `Menampilkan ${startIdx + 1} - ${endIdx} dari total ${filtered.length} produk (Halaman ${currentPage} dari ${totalPages})`;
+    renderPagination(totalPages);
+  }
+
+  // Search & Sort input
+  searchInput.addEventListener('input', (e) => {
+    searchTerm = e.target.value.trim();
+    currentPage = 1;
+    render();
+  });
+
+  sortSelect.addEventListener('change', (e) => {
+    activeSort = e.target.value;
+    currentPage = 1;
+    render();
+  });
+
+  // Modal Open & Close Logic
+  function openModal(modalEl) {
+    modalEl.removeAttribute('hidden');
+  }
+
+  function closeModal(modalEl) {
+    modalEl.setAttribute('hidden', '');
+  }
+
+  // Escape key closes modals
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal(orderModal);
+      closeModal(cartModal);
+    }
+  });
+
+  // Cart State & Management
+  const CART_STORAGE_KEY = 'cart_wiro_sport_v1';
+  let cart = [];
+  try {
+    const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+    if (savedCart) cart = JSON.parse(savedCart);
+  } catch (e) {}
+
+  function saveCart() {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch (e) {}
+    updateCartUI();
+  }
+
+  const btnOpenCart = document.getElementById('btnOpenCart');
+  const cartNavCount = document.getElementById('cartNavCount');
+  const cartModal = document.getElementById('cartModal');
+  const btnCloseCart = document.getElementById('btnCloseCart');
+  const cartItemsList = document.getElementById('cartItemsList');
+  const cartSummaryBox = document.getElementById('cartSummaryBox');
+  const cartTotalVal = document.getElementById('cartTotalVal');
+  const cartBuyerName = document.getElementById('cartBuyerName');
+  const cartBuyerAddress = document.getElementById('cartBuyerAddress');
+  const cartOrderNotes = document.getElementById('cartOrderNotes');
+  const btnCheckoutWA = document.getElementById('btnCheckoutWA');
+  const btnAddToCartDetail = document.getElementById('btnAddToCartDetail');
+
+  function updateCartUI() {
+    const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+    cartNavCount.textContent = totalCount;
+
+    if (cart.length === 0) {
+      cartItemsList.innerHTML = '<div class="cart-empty-text">Keranjang masih kosong.<br>Silakan pilih produk dari katalog.</div>';
+      cartSummaryBox.style.display = 'none';
+      return;
+    }
+
+    cartSummaryBox.style.display = 'flex';
+
+    let totalAmount = 0;
+    cartItemsList.innerHTML = cart.map((item, idx) => {
+      const subtotal = item.price * item.qty;
+      totalAmount += subtotal;
+      return `
+        <div class="cart-item-row">
+          <img src="${item.image || defaultPhoto}" class="cart-item-thumb" alt="${item.name}">
+          <div class="cart-item-details">
+            <div class="cart-item-title">${item.name}</div>
+            <div class="cart-item-price">${formatRupiah(item.price)}</div>
+          </div>
+          <div class="cart-qty-ctrl">
+            <button class="cart-qty-btn" onclick="changeCartQty(${idx}, -1)">-</button>
+            <span class="cart-qty-val">${item.qty}</span>
+            <button class="cart-qty-btn" onclick="changeCartQty(${idx}, 1)">+</button>
+          </div>
+          <button class="btn-remove-item" title="Hapus produk" onclick="removeFromCart(${idx})">&times;</button>
+        </div>
+      `;
+    }).join('');
+
+    cartTotalVal.textContent = formatRupiah(totalAmount);
+    updateCheckoutLink(totalAmount);
+  }
+
+  function updateCheckoutLink(totalAmount) {
+    if (cart.length === 0) return;
+    const name = cartBuyerName.value.trim() || '-';
+    const address = cartBuyerAddress.value.trim() || '-';
+    const note = cartOrderNotes.value.trim();
+
+    let text = `Halo *WIRO SPORT OUTDOOR*, saya ingin checkout pesanan dari website:\n\n` +
+      `*DATA PEMESAN:*\n` +
+      `Nama: ${name}\n` +
+      `Alamat: ${address}\n\n` +
+      `*DAFTAR PRODUK:*\n`;
+
+    cart.forEach((item, i) => {
+      text += `${i + 1}. ${item.name} (${item.qty} pcs) = ${formatRupiah(item.price * item.qty)}\n`;
+    });
+
+    text += `\n*TOTAL PESANAN*: ${formatRupiah(totalAmount)}\n`;
+    if (note) {
+      text += `*Catatan*: ${note}\n`;
+    }
+    text += `\nMohon konfirmasi ketersediaan barang dan total ongkirnya. Terima kasih!`;
+
+    btnCheckoutWA.href = `https://wa.me/${PHONE_WA}?text=${encodeURIComponent(text)}`;
+  }
+
+  window.addToCart = function(productId, qty = 1) {
+    const prod = products.find(p => p.id === productId);
+    if (!prod) return;
+
+    const existingIndex = cart.findIndex(item => item.id === productId);
+    if (existingIndex > -1) {
+      cart[existingIndex].qty += qty;
+    } else {
+      cart.push({
+        id: prod.id,
+        name: prod.name,
+        price: prod.price,
+        image: prod.image || defaultPhoto,
+        category: prod.category,
+        qty: qty
+      });
+    }
+
+    saveCart();
+    openModal(cartModal);
+  };
+
+  window.changeCartQty = function(index, delta) {
+    if (!cart[index]) return;
+    cart[index].qty += delta;
+    if (cart[index].qty <= 0) {
+      cart.splice(index, 1);
+    }
+    saveCart();
+  };
+
+  window.removeFromCart = function(index) {
+    cart.splice(index, 1);
+    saveCart();
+  };
+
+  btnOpenCart.addEventListener('click', () => {
+    updateCartUI();
+    openModal(cartModal);
+  });
+  btnCloseCart.addEventListener('click', () => closeModal(cartModal));
+  cartModal.addEventListener('click', (e) => {
+    if (e.target === cartModal) closeModal(cartModal);
+  });
+
+  cartBuyerName.addEventListener('input', () => {
+    const total = cart.reduce((acc, it) => acc + (it.price * it.qty), 0);
+    updateCheckoutLink(total);
+  });
+  cartBuyerAddress.addEventListener('input', () => {
+    const total = cart.reduce((acc, it) => acc + (it.price * it.qty), 0);
+    updateCheckoutLink(total);
+  });
+  cartOrderNotes.addEventListener('input', () => {
+    const total = cart.reduce((acc, it) => acc + (it.price * it.qty), 0);
+    updateCheckoutLink(total);
+  });
+
+  btnAddToCartDetail.addEventListener('click', () => {
+    if (!currentSelectedProduct) return;
+    const q = parseInt(orderQty.value, 10) || 1;
+    addToCart(currentSelectedProduct.id, q);
+    closeModal(orderModal);
+  });
+
+  // Order Modal Elements & Logic
+  const orderModal = document.getElementById('orderModal');
+  const btnCloseOrder = document.getElementById('btnCloseOrder');
+  const orderImg = document.getElementById('orderImg');
+  const orderCat = document.getElementById('orderCat');
+  const orderTitle = document.getElementById('orderTitle');
+  const orderPrice = document.getElementById('orderPrice');
+  const orderOriginalPrice = document.getElementById('orderOriginalPrice');
+  const orderDesc = document.getElementById('orderDesc');
+  const orderQty = document.getElementById('orderQty');
+  const btnQtyMinus = document.getElementById('btnQtyMinus');
+  const btnQtyPlus = document.getElementById('btnQtyPlus');
+  const orderNote = document.getElementById('orderNote');
+  const orderTotal = document.getElementById('orderTotal');
+  const btnSendWAOrder = document.getElementById('btnSendWAOrder');
+
+  let currentSelectedProduct = null;
+
+  window.openOrderModal = function(productId) {
+    const prod = products.find(p => p.id === productId);
+    if (!prod) return;
+    currentSelectedProduct = prod;
+
+    orderImg.src = prod.image || defaultPhoto;
+    orderCat.textContent = prod.category;
+    orderTitle.textContent = prod.name;
+    orderPrice.textContent = formatRupiah(prod.price);
+
+    if (prod.originalPrice && prod.originalPrice > prod.price) {
+      orderOriginalPrice.textContent = formatRupiah(prod.originalPrice);
+      orderOriginalPrice.style.display = 'inline';
+    } else {
+      orderOriginalPrice.style.display = 'none';
+    }
+
+    orderDesc.textContent = prod.description || 'Produk perlengkapan hunting & outdoor berkualitas tinggi dari WIRO SPORT OUTDOOR.';
+    orderQty.value = 1;
+    orderNote.value = '';
+
+    updateOrderSummary();
+    openModal(orderModal);
+  };
+
+  function updateOrderSummary() {
+    if (!currentSelectedProduct) return;
+    let qty = parseInt(orderQty.value, 10);
+    if (isNaN(qty) || qty < 1) qty = 1;
+    if (qty > 99) qty = 99;
+    orderQty.value = qty;
+
+    const total = currentSelectedProduct.price * qty;
+    orderTotal.textContent = formatRupiah(total);
+
+    const note = orderNote.value.trim();
+    let text = `Halo *WIRO SPORT OUTDOOR*, saya ingin order:\n\n` +
+      `*Nama Produk*: ${currentSelectedProduct.name}\n` +
+      `*Kategori*: ${currentSelectedProduct.category}\n` +
+      `*Harga Satuan*: ${formatRupiah(currentSelectedProduct.price)}\n` +
+      `*Jumlah*: ${qty} pcs\n` +
+      `*Total Biaya*: ${formatRupiah(total)}\n`;
+
+    if (note) {
+      text += `*Catatan*: ${note}\n`;
+    }
+    text += `\nMohon info ketersediaan stok & ongkir ke alamat saya. Terima kasih!`;
+
+    btnSendWAOrder.href = `https://wa.me/${PHONE_WA}?text=${encodeURIComponent(text)}`;
+  }
+
+  btnQtyMinus.addEventListener('click', () => {
+    let q = parseInt(orderQty.value, 10) || 1;
+    if (q > 1) {
+      orderQty.value = q - 1;
+      updateOrderSummary();
+    }
+  });
+
+  btnQtyPlus.addEventListener('click', () => {
+    let q = parseInt(orderQty.value, 10) || 1;
+    if (q < 99) {
+      orderQty.value = q + 1;
+      updateOrderSummary();
+    }
+  });
+
+  orderQty.addEventListener('input', updateOrderSummary);
+  orderNote.addEventListener('input', updateOrderSummary);
+
+  btnCloseOrder.addEventListener('click', () => closeModal(orderModal));
+  orderModal.addEventListener('click', (e) => {
+    if (e.target === orderModal) closeModal(orderModal);
+  });
+
+  // Live Sales Toast Simulation using real active products
+  const buyersList = [
+    { name: 'Rizal', city: 'Surabaya' },
+    { name: 'Hendra', city: 'Bandung' },
+    { name: 'Agus', city: 'Malang' },
+    { name: 'Wahyu', city: 'Semarang' },
+    { name: 'Budi Santoso', city: 'Medan' },
+    { name: 'Dimas', city: 'Pekanbaru' },
+    { name: 'Bayu Pratama', city: 'Samarinda' },
+    { name: 'Doni Saputra', city: 'Palembang' },
+    { name: 'Fajar', city: 'Makassar' },
+    { name: 'Rudi Hermawan', city: 'Yogyakarta' }
+  ];
+
+  const timeList = [
+    'Baru saja',
+    '1 menit yang lalu',
+    '3 menit yang lalu',
+    '4 menit yang lalu',
+    '6 menit yang lalu'
+  ];
+
+  const salesToast = document.getElementById('salesToast');
+  const toastImg = document.getElementById('toastImg');
+  const toastBuyer = document.getElementById('toastBuyer');
+  const toastProduct = document.getElementById('toastProduct');
+  const toastTime = document.getElementById('toastTime');
+
+  function triggerSalesNotification() {
+    if (!products || products.length === 0 || !salesToast) return;
+
+    const randomProduct = products[Math.floor(Math.random() * products.length)];
+    const randomBuyer = buyersList[Math.floor(Math.random() * buyersList.length)];
+    const randomTime = timeList[Math.floor(Math.random() * timeList.length)];
+
+    toastImg.src = randomProduct.image || defaultPhoto;
+    toastBuyer.textContent = `${randomBuyer.name} (${randomBuyer.city})`;
+    toastProduct.textContent = `Sudah membeli ${randomProduct.name}`;
+    toastTime.textContent = randomTime;
+
+    salesToast.classList.add('show');
+
+    // Slide out after 4.2 seconds
+    setTimeout(() => {
+      salesToast.classList.remove('show');
+    }, 4200);
+  }
+
+  // Trigger first after 3 seconds, then repeat every 8-10 seconds
+  setTimeout(() => {
+    triggerSalesNotification();
+    setInterval(triggerSalesNotification, 9500);
+  }, 3000);
+
+  // FAQ Accordion click handler
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const parent = q.parentElement;
+      const wasActive = parent.classList.contains('active');
+      document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+      if (!wasActive) {
+        parent.classList.add('active');
+      }
+    });
+  });
+
+  // Init
+  updateCategoryTabs();
+  updateCartUI();
+  render();
+</script>

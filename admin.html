@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal - WIRO SPORT OUTDOOR</title>
+  <style>
+    :root {
+      --bg-page: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-subtle: #334155;
+      --border-color: #475569;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --accent-light: #14532d;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Auth Card */
+    .login-wrapper {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 400px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .login-header h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .login-header p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      transition: all 0.15s;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-danger {
+      background: transparent;
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .alert-error {
+      background: #450a0a;
+      border: 1px solid #7f1d1d;
+      color: #f87171;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    /* Admin Dashboard */
+    header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .header-info h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .header-info p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .admin-actions-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-input {
+      padding: 9px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 13px;
+      width: 280px;
+      max-width: 100%;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    /* Table */
+    .table-responsive {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 600;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .table-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: var(--bg-subtle);
+      display: block;
+    }
+
+    .badge-cat {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-close {
+      background: transparent;
+      border: none;
+      font-size: 24px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border-color);
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+      background: var(--bg-page);
+      cursor: pointer;
+    }
+
+    .dropzone:hover {
+      border-color: var(--accent);
+    }
+
+    .pagination-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .pagination-btns {
+      display: flex;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- View 1: Secret Login Screen -->
+  <div class="login-wrapper" id="viewLogin">
+    <div class="login-card">
+      <div class="login-header">
+        <h1>Admin Control Panel</h1>
+        <p>WIRO SPORT OUTDOOR - Khusus Pengelola</p>
+      </div>
+
+      <div class="alert-error" id="loginAlert" role="alert" hidden>
+        Username atau password salah!
+      </div>
+
+      <form id="formLogin" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-group">
+          <label id="identityLabel" for="inputUser">Username</label>
+          <input type="text" id="inputUser" required placeholder="admin" autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="inputPass">Password</label>
+          <input type="password" id="inputPass" required placeholder="••••••••" autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="padding: 10px; margin-top: 6px;">
+          Masuk ke Dashboard
+        </button>
+      </form>
+
+      <form id="formSetPassword" hidden style="display: flex; flex-direction: column; gap: 14px;">
+        <p>Buat password untuk akun admin Anda.</p>
+        <div class="form-group">
+          <label for="newAdminPassword">Password baru</label>
+          <input type="password" id="newAdminPassword" required minlength="8" autocomplete="new-password">
+        </div>
+        <div class="form-group">
+          <label for="confirmAdminPassword">Ulangi password</label>
+          <input type="password" id="confirmAdminPassword" required minlength="8" autocomplete="new-password">
+        </div>
+        <button type="submit" class="btn btn-primary">Simpan Password</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- View 2: Full Admin Dashboard -->
+  <div class="container" id="viewDashboard" hidden>
+    <header>
+      <div class="header-info">
+        <h1>WIRO SPORT OUTDOOR &bull; Admin</h1>
+        <p id="headerStats" aria-live="polite">Memuat data produk...</p>
+      </div>
+
+      <div class="header-controls">
+        <a href="index.html" target="_blank" rel="noopener" class="btn" title="Buka website publik">
+          Lihat Katalog Publik &#8599;
+        </a>
+        <button class="btn btn-danger" id="btnLogout">Keluar (Logout)</button>
+      </div>
+    </header>
+
+    <div class="admin-actions-bar">
+      <input type="text" id="adminSearch" class="search-input" placeholder="Cari produk di admin...">
+
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn btn-primary" id="btnOpenAddSingle">+ Tambah Satuan</button>
+        <button class="btn" id="btnOpenBulkUpload">&#8682; Upload Massal CSV</button>
+        <button class="btn" id="btnExportCSV">&#8681; Unduh CSV Backup</button>
+        <button class="btn btn-danger" id="btnClearAll">Hapus Semua</button>
+        <button class="btn" id="btnResetDefault">Reset Demo</button>
+      </div>
+    </div>
+
+    <!-- Product Table -->
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 60px;">Foto</th>
+            <th>Nama Produk</th>
+            <th>Kategori</th>
+            <th>Harga</th>
+            <th>Deskripsi</th>
+            <th style="width: 120px; text-align: center;">Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="pagination-bar">
+      <div id="tableInfo">Menampilkan data...</div>
+      <div class="pagination-btns">
+        <button class="btn" id="btnPrevPage">&laquo; Prev</button>
+        <span id="pageIndicator" style="display: flex; align-items: center; padding: 0 8px; font-weight: 600;">1</span>
+        <button class="btn" id="btnNextPage">Next &raquo;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Tambah Satuan -->
+  <div class="modal-backdrop" id="modalSingle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Tambah Produk Baru</h2>
+        <button class="btn-close" id="btnCloseSingle">&times;</button>
+      </div>
+
+      <form id="formAddProduct" style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="form-group">
+          <label>Nama Produk *</label>
+          <input type="text" id="addName" required placeholder="Contoh: Senapan PCP Predator Titanium">
+        </div>
+
+        <div class="form-group">
+          <label>Kategori *</label>
+          <select id="addCategory" required>
+            <option value="Mimis">Mimis</option>
+            <option value="Teleskop">Teleskop</option>
+            <option value="Peredam">Peredam</option>
+            <option value="Tabung">Tabung</option>
+            <option value="Pompa">Pompa</option>
+            <option value="Aksesoris">Aksesoris</option>
+          </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label>Harga Jual Sekarang *</label>
+            <input type="number" id="addPrice" required placeholder="Contoh: 3500000" min="0">
+          </div>
+
+          <div class="form-group">
+            <label>Harga Normal / Coret (Opsional)</label>
+            <input type="number" id="addOriginalPrice" placeholder="Contoh: 3900000" min="0">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Foto Produk</label>
+          <input type="file" id="addImageFile" accept="image/*" style="display: none;">
+          <button type="button" class="btn" id="btnSelectFile" style="width: 100%;">
+            Upload Foto dari Galeri / Komputer
+          </button>
+          <div id="addPreviewWrap" style="display: none; align-items: center; gap: 10px; margin-top: 8px;">
+            <img id="addPreviewImg" src="" style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color);">
+            <span style="font-size: 12px; color: var(--accent); font-weight: 600;">Foto siap diunggah</span>
+            <button type="button" id="btnRemoveAddImg" style="background: none; border: none; color: var(--danger); cursor: pointer; font-size: 12px; margin-left: auto;">Hapus</button>
+          </div>
+          <input type="url" id="addImageUrl" placeholder="Atau tautan URL foto online (opsional)" style="margin-top: 8px;">
+        </div>
+
+        <div class="form-group">
+          <label>Deskripsi Produk *</label>
+          <textarea id="addDesc" rows="3" placeholder="Jelaskan spesifikasi, kaliber, bahan, atau garansi produk..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="padding: 10px; margin-top: 6px;">
+          Simpan Produk
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Upload Massal CSV -->
+  <div class="modal-backdrop" id="modalBulk" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Upload Massal Produk (CSV)</h2>
+        <button class="btn-close" id="btnCloseBulk">&times;</button>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-group">
+          <label>Kategori Target (Jika CSV tidak mencantumkan kategori):</label>
+          <select id="bulkCategoryOption">
+            <option value="auto">Gunakan kategori dari kolom file CSV</option>
+            <option value="Mimis">Mimis</option>
+            <option value="Teleskop">Teleskop</option>
+            <option value="Peredam">Peredam</option>
+            <option value="Tabung">Tabung</option>
+            <option value="Pompa">Pompa</option>
+            <option value="Aksesoris">Aksesoris</option>
+          </select>
+        </div>
+
+        <div class="dropzone" id="csvDropzone">
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" style="display: none;">
+          <strong>Pilih file CSV</strong> atau seret file ke sini
+          <p style="font-size: 12px; color: var(--text-secondary); margin-top: 4px;">Dapat mengimpor ratusan produk dalam hitungan detik</p>
+        </div>
+
+        <button class="btn" id="btnDownloadTemplate" style="width: 100%;">
+          Unduh Format Contoh CSV
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Produk -->
+  <div class="modal-backdrop" id="modalEdit" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Edit Produk</h2>
+        <button class="btn-close" id="btnCloseEdit">&times;</button>
+      </div>
+
+      <form id="formEditProduct" style="display: flex; flex-direction: column; gap: 12px;">
+        <input type="hidden" id="editId">
+
+        <div class="form-group">
+          <label>Nama Produk *</label>
+          <input type="text" id="editName" required>
+        </div>
+
+        <div class="form-group">
+          <label>Kategori *</label>
+          <select id="editCategory" required>
+            <option value="Mimis">Mimis</option>
+            <option value="Teleskop">Teleskop</option>
+            <option value="Peredam">Peredam</option>
+            <option value="Tabung">Tabung</option>
+            <option value="Pompa">Pompa</option>
+            <option value="Aksesoris">Aksesoris</option>
+          </select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label>Harga Jual Sekarang *</label>
+            <input type="number" id="editPrice" required min="0">
+          </div>
+
+          <div class="form-group">
+            <label>Harga Normal / Coret (Opsional)</label>
+            <input type="number" id="editOriginalPrice" min="0" placeholder="Kosongkan jika tidak ada">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Foto Produk</label>
+          <input type="file" id="editImageFile" accept="image/*" style="display: none;">
+          <button type="button" class="btn" id="btnSelectEditFile" style="width: 100%;">
+            Ganti Foto dari Laptop / Galeri
+          </button>
+          <div id="editPreviewWrap" style="display: flex; align-items: center; gap: 10px; margin-top: 8px;">
+            <img id="editPreviewImg" src="" style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border-color);">
+            <span style="font-size: 12px; color: var(--accent); font-weight: 600;">Foto Aktif</span>
+          </div>
+          <input type="url" id="editImageUrl" placeholder="Atau tautan URL foto online" style="margin-top: 8px;">
+        </div>
+
+        <div class="form-group">
+          <label>Deskripsi Produk *</label>
+          <textarea id="editDesc" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="padding: 10px; margin-top: 6px;">
+          Simpan Perubahan
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="store.js"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const { auth, escapeHtml, DEFAULT_PHOTO: defaultPhoto } = Store;
+    let products = [];
+    let isLoggedIn = false;
+    let saving = false;
+    let loadVersion = 0;
+
+    const viewLogin = $("viewLogin");
+    const viewDashboard = $("viewDashboard");
+    const formLogin = $("formLogin");
+    const inputUser = $("inputUser");
+    const inputPass = $("inputPass");
+    const loginAlert = $("loginAlert");
+    const btnLogout = $("btnLogout");
+    const formSetPassword = $("formSetPassword");
+    const callback = new URLSearchParams(location.hash.slice(1));
+    const setupKey = "wiro_admin_password_setup";
+    const callbackType = callback.get("type");
+    const setupError = callback.has("error_code") || callback.has("error");
+    let setupPassword = false;
+    if (Store.isOnline) {
+      if (callbackType === "invite" || callbackType === "recovery") sessionStorage.setItem(setupKey, "1");
+      setupPassword = sessionStorage.getItem(setupKey) === "1";
+    }
+
+    if (Store.isOnline) {
+      $("identityLabel").textContent = "Email";
+      inputUser.type = "email";
+      inputUser.placeholder = "Email admin";
+    }
+
+    function showLoginError(error) {
+      loginAlert.textContent = error.message;
+      loginAlert.hidden = false;
+    }
+
+    function showView() {
+      viewLogin.hidden = isLoggedIn;
+      viewDashboard.hidden = !isLoggedIn;
+      if (isLoggedIn) refreshProducts();
+    }
+
+    async function refreshProducts() {
+      if (!isLoggedIn) return;
+      const version = ++loadVersion;
+      try {
+        const list = await Store.getProducts();
+        if (!isLoggedIn || version !== loadVersion) return;
+        products = list;
+        renderAdmin();
+      } catch (error) {
+        if (isLoggedIn && version === loadVersion) {
+          headerStats.textContent = "Gagal memuat produk. " + error.message;
+        }
+      }
+    }
+
+    async function saveChange(change, afterSave) {
+      if (!isLoggedIn || saving) return;
+      saving = true;
+      btnLogout.disabled = true;
+      try {
+        await change();
+        if (afterSave) afterSave();
+      } catch (error) {
+        alert(error.message);
+      } finally {
+        await refreshProducts();
+        btnLogout.disabled = false;
+        saving = false;
+      }
+    }
+
+    formLogin.addEventListener("submit", async e => {
+      e.preventDefault();
+      const button = formLogin.querySelector("button");
+      if (button.disabled) return;
+      button.disabled = true;
+      loginAlert.hidden = true;
+      try {
+        await auth.login(inputUser.value, inputPass.value);
+        isLoggedIn = true;
+        inputPass.value = "";
+        showView();
+      } catch (error) {
+        showLoginError(error);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    btnLogout.addEventListener("click", async () => {
+      btnLogout.disabled = true;
+      try {
+        await auth.logout();
+        isLoggedIn = false;
+        loadVersion++;
+        [modalSingle, modalBulk, modalEdit].forEach(modal => { modal.hidden = true; });
+        products = [];
+        formAddProduct.reset();
+        addPhoto.reset();
+        editPhoto.reset();
+        tableBody.replaceChildren();
+        headerStats.textContent = "Memuat data produk...";
+        showView();
+      } catch (error) {
+        alert(error.message);
+      } finally {
+        btnLogout.disabled = false;
+      }
+    });
+
+    // Dashboard Table & Search Logic
+    const tableBody = document.getElementById('tableBody');
+    const headerStats = document.getElementById('headerStats');
+    const adminSearch = document.getElementById('adminSearch');
+    const tableInfo = document.getElementById('tableInfo');
+    const btnPrevPage = document.getElementById('btnPrevPage');
+    const btnNextPage = document.getElementById('btnNextPage');
+    const pageIndicator = document.getElementById('pageIndicator');
+    let adminPage = 1;
+    const ADMIN_PER_PAGE = 15;
+    let adminSearchTerm = '';
+
+    function formatRp(n) {
+      return 'Rp ' + Number(n).toLocaleString('id-ID');
+    }
+
+    function renderAdmin() {
+      const filtered = products.filter(p => {
+        return p.name.toLowerCase().includes(adminSearchTerm.toLowerCase()) ||
+               p.category.toLowerCase().includes(adminSearchTerm.toLowerCase());
+      });
+
+      headerStats.textContent = `Total: ${products.length} Produk aktif dalam katalog`;
+
+      const totalPages = Math.ceil(filtered.length / ADMIN_PER_PAGE) || 1;
+      if (adminPage > totalPages) adminPage = totalPages;
+      if (adminPage < 1) adminPage = 1;
+
+      const start = (adminPage - 1) * ADMIN_PER_PAGE;
+      const end = Math.min(start + ADMIN_PER_PAGE, filtered.length);
+      const display = filtered.slice(start, end);
+
+      if (display.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 30px; color: var(--text-secondary);">Tidak ada produk ditemukan.</td></tr>`;
+      } else {
+        tableBody.innerHTML = display.map(item => `
+          <tr>
+            <td>
+              <img src="${escapeHtml(item.image || defaultPhoto)}" class="table-thumb" alt="" loading="lazy">
+            </td>
+            <td><strong>${escapeHtml(item.name)}</strong></td>
+            <td><span class="badge-cat">${escapeHtml(item.category)}</span></td>
+            <td style="color: var(--accent); font-weight: 700;">
+              ${formatRp(item.price)}
+              ${item.originalPrice && item.originalPrice > item.price ? `<div style="font-size: 11px; color: var(--text-secondary); text-decoration: line-through; font-weight: normal;">${formatRp(item.originalPrice)}</div>` : ''}
+            </td>
+            <td style="max-width: 300px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+              ${escapeHtml(item.description || '-')}
+            </td>
+            <td style="text-align: center; white-space: nowrap;">
+              <button class="btn" style="padding: 4px 8px; font-size: 11px;" data-edit="${escapeHtml(item.id)}">Edit</button>
+              <button class="btn btn-danger" style="padding: 4px 8px; font-size: 11px; margin-left: 4px;" data-delete="${escapeHtml(item.id)}">Hapus</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      tableInfo.textContent = `Menampilkan ${end ? start + 1 : 0} - ${end} dari ${filtered.length} produk`;
+      pageIndicator.textContent = `${adminPage} / ${totalPages}`;
+      btnPrevPage.disabled = adminPage === 1;
+      btnNextPage.disabled = adminPage === totalPages;
+    }
+
+    tableBody.addEventListener("error", e => {
+      if (e.target.tagName === "IMG" && e.target.src !== defaultPhoto) e.target.src = defaultPhoto;
+    }, true);
+
+    tableBody.addEventListener("click", e => {
+      const button = e.target.closest("button");
+      if (!button || saving) return;
+      if (button.hasAttribute("data-edit")) openEditModal(Number(button.dataset.edit));
+      if (button.hasAttribute("data-delete") && confirm("Yakin ingin menghapus produk ini?")) {
+        saveChange(() => Store.deleteProducts([Number(button.dataset.delete)]));
+      }
+    });
+
+    adminSearch.addEventListener('input', (e) => {
+      adminSearchTerm = e.target.value.trim();
+      adminPage = 1;
+      renderAdmin();
+    });
+
+    btnPrevPage.addEventListener('click', () => {
+      if (adminPage > 1) {
+        adminPage--;
+        renderAdmin();
+      }
+    });
+
+    btnNextPage.addEventListener('click', () => {
+      adminPage++;
+      renderAdmin();
+    });
+
+    // Modals Handling
+    const modalSingle = document.getElementById('modalSingle');
+    const btnOpenAddSingle = document.getElementById('btnOpenAddSingle');
+    const btnCloseSingle = document.getElementById('btnCloseSingle');
+    const formAddProduct = document.getElementById('formAddProduct');
+
+    const modalBulk = document.getElementById('modalBulk');
+    const btnOpenBulkUpload = document.getElementById('btnOpenBulkUpload');
+    const btnCloseBulk = document.getElementById('btnCloseBulk');
+    const btnDownloadTemplate = document.getElementById('btnDownloadTemplate');
+    const csvDropzone = document.getElementById('csvDropzone');
+    const csvFileInput = document.getElementById('csvFileInput');
+    const bulkCategoryOption = document.getElementById('bulkCategoryOption');
+    const btnExportCSV = document.getElementById('btnExportCSV');
+    const btnClearAll = document.getElementById('btnClearAll');
+    const btnResetDefault = document.getElementById('btnResetDefault');
+
+    // Edit modal elements
+    const modalEdit = document.getElementById('modalEdit');
+    const btnCloseEdit = document.getElementById('btnCloseEdit');
+    const formEditProduct = document.getElementById('formEditProduct');
+    const editId = document.getElementById('editId');
+    const editName = document.getElementById('editName');
+    const editCategory = document.getElementById('editCategory');
+    const editPrice = document.getElementById('editPrice');
+    const editOriginalPrice = document.getElementById('editOriginalPrice');
+    const editImageUrl = document.getElementById('editImageUrl');
+    const editDesc = document.getElementById('editDesc');
+    const editPreviewImg = document.getElementById('editPreviewImg');
+    const editImageFile = document.getElementById('editImageFile');
+    const btnSelectEditFile = document.getElementById('btnSelectEditFile');
+    const editPhoto = bindPhoto(editImageFile, editPreviewImg);
+    btnResetDefault.hidden = Store.isOnline;
+
+    btnOpenAddSingle.addEventListener('click', () => modalSingle.hidden = false);
+    btnCloseSingle.addEventListener('click', () => modalSingle.hidden = true);
+
+    btnOpenBulkUpload.addEventListener('click', () => modalBulk.hidden = false);
+    btnCloseBulk.addEventListener('click', () => modalBulk.hidden = true);
+
+    btnCloseEdit.addEventListener('click', () => modalEdit.hidden = true);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        modalSingle.hidden = true;
+        modalBulk.hidden = true;
+        modalEdit.hidden = true;
+      }
+    });
+
+    // Open Edit Modal
+    function openEditModal(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+
+      editId.value = prod.id;
+      editName.value = prod.name;
+      editCategory.value = prod.category;
+      editPrice.value = prod.price;
+      editOriginalPrice.value = prod.originalPrice || '';
+      editImageUrl.value = (prod.image && prod.image.startsWith('http')) ? prod.image : '';
+      editDesc.value = prod.description || '';
+      editPhoto.reset(prod.image || defaultPhoto);
+
+      modalEdit.hidden = false;
+    }
+
+    function bindPhoto(input, preview, wrapper) {
+      let previewUrl;
+      let selected;
+      let uploaded;
+
+      function reset(image) {
+        input.value = "";
+        selected = undefined;
+        uploaded = undefined;
+        if (previewUrl) URL.revokeObjectURL(previewUrl);
+        previewUrl = undefined;
+        if (image) preview.src = image;
+        else preview.removeAttribute("src");
+        if (wrapper) wrapper.style.display = image ? "flex" : "none";
+      }
+
+      input.addEventListener("change", async () => {
+        const file = input.files[0];
+        if (!file || saving) return;
+        const previousImage = input.id === "editImageFile" ? editImageUrl.value || defaultPhoto : "";
+        reset(previousImage);
+        const preparation = Store.prepareImage(file);
+        selected = preparation;
+        try {
+          const blob = await preparation;
+          if (selected !== preparation) return;
+          previewUrl = URL.createObjectURL(blob);
+          preview.src = previewUrl;
+          if (wrapper) wrapper.style.display = "flex";
+        } catch (error) {
+          if (selected === preparation) {
+            reset(previousImage);
+            alert(error.message);
+          }
+        }
+      });
+
+      return {
+        reset,
+        async image(fallback) {
+          if (!selected) return fallback;
+          const preparation = selected;
+          if (!uploaded) uploaded = await Store.uploadImage(await preparation);
+          return uploaded;
+        }
+      };
+    }
+
+    btnSelectEditFile.addEventListener("click", () => editImageFile.click());
+
+    formEditProduct.addEventListener("submit", e => {
+      e.preventDefault();
+      const product = products.find(p => p.id === Number(editId.value));
+      if (!product) {
+        alert("Produk tidak ditemukan.");
+        return;
+      }
+      const changes = {
+        ...product,
+        name: editName.value.trim(),
+        category: editCategory.value,
+        price: Number(editPrice.value),
+        originalPrice: editOriginalPrice.value ? Number(editOriginalPrice.value) : null,
+        description: editDesc.value.trim()
+      };
+      const image = editImageUrl.value.trim() || product.image;
+      saveChange(async () => {
+        changes.image = await editPhoto.image(image);
+        await Store.updateProducts([changes]);
+      }, () => {
+        editPhoto.reset();
+        modalEdit.hidden = true;
+      });
+    });
+
+    const addImageFile = $("addImageFile");
+    const addPhoto = bindPhoto(addImageFile, $("addPreviewImg"), $("addPreviewWrap"));
+    $("btnSelectFile").addEventListener("click", () => addImageFile.click());
+    $("btnRemoveAddImg").addEventListener("click", () => { if (!saving) addPhoto.reset(); });
+
+    formAddProduct.addEventListener("submit", e => {
+      e.preventDefault();
+      const category = $("addCategory").value;
+      const originalPrice = $("addOriginalPrice").value;
+      const product = {
+        name: $("addName").value.trim(),
+        category,
+        price: Number($("addPrice").value),
+        originalPrice: originalPrice ? Number(originalPrice) : null,
+        description: $("addDesc").value.trim(),
+        stock: "Ready"
+      };
+      const image = $("addImageUrl").value.trim() || defaultPhoto;
+      saveChange(async () => {
+        product.image = await addPhoto.image(image);
+        await Store.addProducts([product]);
+      }, () => {
+        formAddProduct.reset();
+        addPhoto.reset();
+        modalSingle.hidden = true;
+      });
+    });
+
+    // Bulk CSV import
+    csvDropzone.addEventListener('click', () => csvFileInput.click());
+    csvFileInput.addEventListener('change', (e) => {
+      if (e.target.files.length) handleCSV(e.target.files[0]);
+    });
+
+    function parseCSV(source) {
+      const text = source.replace(/^\uFEFF/, "");
+      const field = /(?:"((?:[^"]|"")*)"|([^",\r\n]*))(,|\r\n|\n|\r|$)/y;
+      const rows = [];
+      let row = [];
+      let offset = 0;
+      while (offset < text.length) {
+        const result = field.exec(text);
+        if (!result) throw new Error("Format CSV tidak valid pada baris data " + (rows.length + 1) + ".");
+        offset = field.lastIndex;
+        const [, quoted, unquoted, separator] = result;
+        row.push(quoted === undefined ? unquoted.trim() : quoted.replace(/""/g, '"'));
+        if (separator !== ",") {
+          rows.push(row);
+          row = [];
+        }
+      }
+      if (row.length) rows.push([...row, ""]);
+      return rows.filter(values => values.some(value => value.trim()));
+    }
+
+    async function handleCSV(file) {
+      const targetCategory = bulkCategoryOption.value;
+      try {
+        const rows = parseCSV(await file.text());
+        const firstRow = rows[0];
+        if (firstRow && firstRow[0].trim().toLowerCase() === "nama" && firstRow[2]?.trim().toLowerCase() === "harga") {
+          rows.shift();
+        }
+        if (!rows.length) throw new Error("Tidak ada produk yang bisa diimpor.");
+
+        const newItems = rows.map((row, index) => {
+          const [name = "", category = "", price = "", image = "", stock = "", description = "", original = ""] = row;
+          const amount = Number(price);
+          const originalPrice = original.trim() ? Number(original) : null;
+          if (row.length > 7 || !name.trim() || name.trim().length > 200 || !price.trim() ||
+              !Number.isSafeInteger(amount) || amount < 0 ||
+              (originalPrice !== null && (!Number.isSafeInteger(originalPrice) || originalPrice < 0))) {
+            throw new Error("Periksa nama dan harga produk pada baris data " + (index + 1) + ".");
+          }
+          return {
+            name: name.trim(),
+            category: targetCategory === "auto" ? category.trim() || "Umum" : targetCategory,
+            price: amount,
+            originalPrice,
+            image: image.trim() || defaultPhoto,
+            description,
+            stock: stock.trim().toLowerCase() === "habis" ? "Habis" : "Ready"
+          };
+        });
+
+        saveChange(() => Store.addProducts(newItems), () => {
+          modalBulk.hidden = true;
+          alert("Berhasil menambahkan " + newItems.length + " produk ke katalog.");
+        });
+      } catch (error) {
+        alert(error.message);
+      } finally {
+        csvFileInput.value = "";
+      }
+    }
+
+    // Download CSV template
+    btnDownloadTemplate.addEventListener('click', () => {
+      const sampleCSV = `nama,kategori,harga,gambar,stok,deskripsi,harga_coret
+Mimis Baracuda Match Cal 4.5,Mimis,125000,https://images.unsplash.com/photo-1584281722573-e3805e554d3c?w=350,Ready,Mimis kaliber 4.5mm presisi tinggi,150000
+Teleskop Sniper 3-9x40 RGB,Teleskop,650000,https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=350,Ready,Lensa jernih nitrogen reticle mildot,750000
+Peredam Senapan Elephant Od 38,Peredam,185000,,Ready,Suara senyap drat presisi lurus,220000
+Tabung PCP Dural 500cc,Tabung,1350000,,Ready,Tabung aman tekanan 3000 PSI tersertifikasi,
+Pompa PCP Manual 4500 PSI,Pompa,680000,,Ready,Pompa 4 stage stainless steel filter udara,790000
+Bipod Metal Telescopic,Aksesoris,210000,,Ready,Dudukan senapan lipat bahan metal kokoh,`;
+      const blob = new Blob([sampleCSV], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'template_wiro_sport_outdoor.csv';
+      a.click();
+    });
+
+    // Export CSV
+    btnExportCSV.addEventListener('click', () => {
+      let csv = 'nama,kategori,harga,gambar,stok,deskripsi,harga_coret\n';
+      products.forEach(p => {
+        const fields = [p.name, p.category, p.price, p.image, p.stock, p.description, p.originalPrice];
+        csv += fields.map(value => '"' + String(value ?? "").replace(/"/g, '""') + '"').join(",") + "\n";
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `backup_produk_${Date.now()}.csv`;
+      a.click();
+    });
+
+    btnClearAll.addEventListener("click", () => {
+      if (confirm("PERINGATAN: Kosongkan seluruh katalog?") && confirm("Konfirmasi akhir: Hapus semua data?")) {
+        saveChange(() => Store.deleteAll());
+      }
+    });
+
+    btnResetDefault.addEventListener("click", () => {
+      if (confirm("Kembalikan 300 data produk default?")) saveChange(() => Store.resetDemo());
+    });
+
+    Store.onChange(refreshProducts);
+    const loginButton = formLogin.querySelector("button");
+    loginButton.disabled = true;
+    formSetPassword.addEventListener("submit", async e => {
+      e.preventDefault();
+      const button = formSetPassword.querySelector("button");
+      if (button.disabled) return;
+      const password = $("newAdminPassword").value;
+      if (password !== $("confirmAdminPassword").value) {
+        showLoginError(new Error("Kedua password harus sama."));
+        return;
+      }
+      button.disabled = true;
+      loginAlert.hidden = true;
+      try {
+        await auth.changePassword(password);
+        sessionStorage.removeItem(setupKey);
+        formSetPassword.reset();
+        formSetPassword.hidden = true;
+        formLogin.hidden = false;
+        isLoggedIn = true;
+        showView();
+      } catch (error) {
+        showLoginError(error);
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    auth.isLoggedIn().then(active => {
+      if (setupError) {
+        sessionStorage.removeItem(setupKey);
+        history.replaceState(null, "", location.pathname + location.search);
+        showLoginError(new Error("Tautan akun tidak valid atau sudah kedaluwarsa."));
+        return;
+      }
+      if (setupPassword && active) {
+        formLogin.hidden = true;
+        formSetPassword.hidden = false;
+        $("newAdminPassword").focus();
+        return;
+      }
+      if (setupPassword) {
+        sessionStorage.removeItem(setupKey);
+        showLoginError(new Error("Tautan akun tidak menghasilkan sesi admin. Buka kembali tautan undangan."));
+        return;
+      }
+      isLoggedIn = active;
+      showView();
+    }).catch(showLoginError).finally(() => { loginButton.disabled = false; });
+  </script>
+</body>
+</html>
