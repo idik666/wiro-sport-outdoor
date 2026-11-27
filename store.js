@@ -181,17 +181,38 @@
   /* ---------- Supabase ---------- */
 
   var sb = null;
-  var ready = new Promise(function (resolve) {
-    if (!configured || typeof document === 'undefined') return resolve();
-    var s = document.createElement('script');
-    s.src = SUPABASE_JS;
-    s.onload = function () {
-      try { sb = global.supabase.createClient(cfg.SUPABASE_URL, apiKey); } catch (e) { sb = null; }
-      resolve();
-    };
-    s.onerror = function () { resolve(); };
-    document.head.appendChild(s);
-  });
+  var sbPromise = null;
+  var ready = Promise.resolve();
+
+  function loadSupabaseClient() {
+    if (sb) return Promise.resolve(sb);
+    if (!configured || typeof document === 'undefined') return Promise.resolve(null);
+    if (sbPromise) return sbPromise;
+    sbPromise = new Promise(function (resolve) {
+      var s = document.createElement('script');
+      s.src = SUPABASE_JS;
+      s.onload = function () {
+        try { sb = global.supabase.createClient(cfg.SUPABASE_URL, apiKey); } catch (e) { sb = null; }
+        resolve(sb);
+      };
+      s.onerror = function () { sbPromise = null; resolve(null); };
+      document.head.appendChild(s);
+    });
+    return sbPromise;
+  }
+
+  async function restGet(path) {
+    var base = String(cfg.SUPABASE_URL || '').replace(/\/+$/, '');
+    var res = await fetch(base + '/rest/v1/' + path, {
+      headers: { apikey: apiKey, Authorization: 'Bearer ' + apiKey }
+    });
+    if (!res.ok) {
+      var msg = 'Gagal menghubungi database.';
+      try { var j = await res.json(); if (j && j.message) msg = j.message; } catch (e) {}
+      throw new Error(msg);
+    }
+    return res.json();
+  }
 
   function fromRow(r) {
     return {
@@ -218,24 +239,35 @@
   }
 
   async function backend() {
-    await ready;
-    if (configured && !sb) throw new Error('Tidak dapat terhubung ke database. Periksa koneksi internet lalu muat ulang halaman.');
-    return sb;
+    if (!configured || typeof document === 'undefined') return null;
+    var c = await loadSupabaseClient();
+    if (!c) throw new Error('Tidak dapat terhubung ke database. Periksa koneksi internet lalu muat ulang halaman.');
+    return c;
   }
 
   /* ---------- API produk ---------- */
 
   async function getProducts() {
-    var c = await backend();
-    if (!c) return localLoad();
-    var all = [], from = 0, step = 1000;
-    for (;;) {
-      var res = fail(await c.from('products').select('*').order('id', { ascending: false }).range(from, from + step - 1));
-      all = all.concat(res.data);
-      if (res.data.length < step) break;
-      from += step;
+    if (!configured || typeof document === 'undefined') return localLoad();
+    if (sb) {
+      var all = [], from = 0, step = 1000;
+      for (;;) {
+        var res = fail(await sb.from('products').select('*').order('id', { ascending: false }).range(from, from + step - 1));
+        all = all.concat(res.data);
+        if (res.data.length < step) break;
+        from += step;
+      }
+      return all.map(fromRow);
     }
-    return all.map(fromRow);
+    var rowsAll = [], offset = 0, step = 1000;
+    for (;;) {
+      var rows = await restGet('products?select=*&order=id.desc&limit=' + step + '&offset=' + offset);
+      if (!Array.isArray(rows) || !rows.length) break;
+      rowsAll = rowsAll.concat(rows);
+      if (rows.length < step) break;
+      offset += step;
+    }
+    return rowsAll.map(fromRow);
   }
 
   async function addProducts(list) {
@@ -343,12 +375,15 @@
   }
 
   async function getSettings() {
-    var c = await backend();
-    if (!c) {
+    if (!configured || typeof document === 'undefined') {
       try { return withDefaults(JSON.parse(lsGet(LS_SETTINGS) || '{}')); } catch (e) { return withDefaults(null); }
     }
-    var res = fail(await c.from('settings').select('data').eq('id', 1).maybeSingle());
-    return withDefaults(res.data && res.data.data);
+    if (sb) {
+      var res = fail(await sb.from('settings').select('data').eq('id', 1).maybeSingle());
+      return withDefaults(res.data && res.data.data);
+    }
+    var rows = await restGet('settings?select=data&id=eq.1&limit=1');
+    return withDefaults(rows && rows[0] && rows[0].data);
   }
 
   async function saveSettings(obj) {

@@ -5,8 +5,10 @@
   var S = window.Store;
   var esc = S.escapeHtml;
 
-  var ITEMS_PER_PAGE = 24;
+  var ITEMS_PER_PAGE = 16;
   var CART_KEY = 'cart_wiro_sport_v1';
+  var CACHE_PRODUCTS_KEY = 'wiro_cache_products_v1';
+  var CACHE_SETTINGS_KEY = 'wiro_cache_settings_v1';
 
   var products = [];
   var settings = S.DEFAULT_SETTINGS;
@@ -212,7 +214,7 @@
       '<div class="card-img-wrap" data-open="' + item.id + '" style="cursor:pointer;">' +
       '<span class="card-badge">' + esc(item.category) + '</span>' +
       (pct ? '<span class="card-discount-badge">-' + pct + '%</span>' : '') +
-      '<img class="card-img" src="' + safeImg(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" data-fallback="1"></div>' +
+      '<img class="card-img" src="' + safeImg(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback="1"></div>' +
       '<div class="card-body">' +
       '<div class="card-title" data-open="' + item.id + '" style="cursor:pointer;">' + esc(item.name) + '</div>' +
       '<div class="card-price-wrap"><span class="card-price">' + rupiah(item.price) + '</span>' +
@@ -408,11 +410,35 @@
   /* ---------- muat data ---------- */
 
   async function load(first) {
+    var usedCache = false;
+    if (first && S.isOnline) {
+      try {
+        var cp = JSON.parse(localStorage.getItem(CACHE_PRODUCTS_KEY) || 'null');
+        var cs = JSON.parse(localStorage.getItem(CACHE_SETTINGS_KEY) || 'null');
+        if (Array.isArray(cp) && cp.length) {
+          products = cp;
+          if (cs && typeof cs === 'object') settings = cs;
+          usedCache = true;
+          renderTabs();
+          render();
+          applySettings();
+          reconcileCart();
+          openFromHash();
+        }
+      } catch (e) {}
+    }
     try {
       var results = await Promise.all([S.getProducts(), S.getSettings()]);
       products = results[0];
       settings = results[1];
+      if (S.isOnline) {
+        try {
+          localStorage.setItem(CACHE_PRODUCTS_KEY, JSON.stringify(products));
+          localStorage.setItem(CACHE_SETTINGS_KEY, JSON.stringify(settings));
+        } catch (e) {}
+      }
     } catch (e) {
+      if (usedCache) return;
       $('productGrid').innerHTML = '<div class="empty-state">Gagal memuat produk. ' + esc(e.message) + '<br><br><button class="btn-ghost" id="btnRetry">Coba lagi</button></div>';
       $('statsDisplay').textContent = 'Gagal memuat';
       var r = $('btnRetry');
@@ -423,7 +449,7 @@
     render();
     applySettings();
     reconcileCart();
-    if (first) openFromHash();
+    if (first && !usedCache) openFromHash();
   }
 
   /* ---------- event ---------- */
@@ -436,7 +462,12 @@
       currentPage = 1;
       renderTabs(); render();
     });
-    $('searchInput').addEventListener('input', function (e) { searchTerm = e.target.value.trim(); currentPage = 1; render(); });
+    var searchTimer = null;
+    $('searchInput').addEventListener('input', function (e) {
+      var val = e.target.value.trim();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () { searchTerm = val; currentPage = 1; render(); }, 100);
+    });
     $('sortSelect').addEventListener('change', function (e) { activeSort = e.target.value; currentPage = 1; render(); });
 
     $('pagination').addEventListener('click', function (e) {
