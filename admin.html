@@ -410,6 +410,7 @@
         <button class="btn btn-primary" id="btnOpenAddSingle">+ Tambah Satuan</button>
         <button class="btn" id="btnOpenBulkUpload">&#8682; Upload Massal CSV</button>
         <button class="btn" id="btnExportCSV">&#8681; Unduh CSV Backup</button>
+        <button class="btn" id="btnMigrateImages" title="Pindahkan & kompres foto URL eksternal ke Supabase Storage">Optimalkan Foto</button>
         <button class="btn btn-danger" id="btnClearAll">Hapus Semua</button>
         <button class="btn" id="btnResetDefault">Reset Demo</button>
       </div>
@@ -1091,6 +1092,42 @@ Bipod Metal Telescopic,Aksesoris,210000,,Ready,Dudukan senapan lipat bahan metal
 
     btnResetDefault.addEventListener("click", () => {
       if (confirm("Kembalikan 300 data produk default?")) saveChange(() => Store.resetDemo());
+    });
+
+    const btnMigrateImages = $("btnMigrateImages");
+    btnMigrateImages.addEventListener("click", async () => {
+      const sbUrl = (window.WIRO_CONFIG && window.WIRO_CONFIG.SUPABASE_URL) || "";
+      const targets = products.filter(p => {
+        const u = String(p.image || "").trim();
+        return u && /^https?:\/\//i.test(u) && u !== Store.DEFAULT_PHOTO && (!sbUrl || !u.startsWith(sbUrl));
+      });
+      if (!targets.length) {
+        alert("Semua foto produk sudah dioptimalkan atau berada di storage internal.");
+        return;
+      }
+      if (!confirm(`Ditemukan ${targets.length} produk dengan foto URL eksternal.\nKompres dan pindahkan ke Supabase Storage sekarang?`)) return;
+      const origLabel = btnMigrateImages.textContent;
+      btnMigrateImages.disabled = true;
+      let ok = 0, failCount = 0;
+      for (let i = 0; i < targets.length; i++) {
+        const p = targets[i];
+        btnMigrateImages.textContent = `Optimalkan (${i + 1}/${targets.length})...`;
+        try {
+          const res = await fetch(p.image, { mode: "cors", referrerPolicy: "no-referrer" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const blob = await res.blob();
+          const compressed = await Store.prepareImage(blob);
+          const newUrl = await Store.uploadImage(compressed);
+          await Store.updateProducts([{ ...p, image: newUrl }]);
+          ok++;
+        } catch (e) {
+          failCount++;
+        }
+      }
+      btnMigrateImages.disabled = false;
+      btnMigrateImages.textContent = origLabel;
+      await refreshProducts();
+      alert(`Selesai: ${ok} foto berhasil dioptimalkan${failCount ? `, ${failCount} gagal (diblokir CORS oleh server asal — bisa diunggah manual via Edit)` : ""}.`);
     });
 
     Store.onChange(refreshProducts);

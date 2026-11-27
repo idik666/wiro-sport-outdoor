@@ -206,15 +206,16 @@
     return list;
   }
 
-  function cardHtml(item) {
+  function cardHtml(item, idx) {
     var pct = S.discountPercent(item);
     var desc = item.description || 'Produk hunting & outdoor resmi WIRO SPORT. Stok terjamin dan bergaransi.';
     var sold = item.stock === 'Habis';
+    var eager = idx < 4;
     return '<div class="card" data-id="' + item.id + '">' +
       '<div class="card-img-wrap" data-open="' + item.id + '" style="cursor:pointer;">' +
       '<span class="card-badge">' + esc(item.category) + '</span>' +
       (pct ? '<span class="card-discount-badge">-' + pct + '%</span>' : '') +
-      '<img class="card-img" src="' + safeImg(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback="1"></div>' +
+      '<img class="card-img" src="' + safeImg(item.image) + '" alt="' + esc(item.name) + '" loading="' + (eager ? 'eager' : 'lazy') + '" fetchpriority="' + (eager ? 'high' : 'low') + '" decoding="async" referrerpolicy="no-referrer" data-fallback="1"></div>' +
       '<div class="card-body">' +
       '<div class="card-title" data-open="' + item.id + '" style="cursor:pointer;">' + esc(item.name) + '</div>' +
       '<div class="card-price-wrap"><span class="card-price">' + rupiah(item.price) + '</span>' +
